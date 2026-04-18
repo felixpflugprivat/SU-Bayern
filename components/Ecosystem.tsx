@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { SectionHeader } from "./Section";
+import Tilt3D from "./Tilt3D";
 
 function BentoCard({
   className = "",
@@ -18,12 +19,19 @@ function BentoCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={`group relative overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-white/[0.015] p-6 backdrop-blur-xl transition hover:border-white/20 ${className}`}
+      className={className}
+      style={{ perspective: 1400 }}
     >
-      <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-700 group-hover:opacity-100">
-        <div className="absolute -top-1/2 left-1/2 h-[140%] w-[140%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(139,92,246,0.25),transparent)]" />
-      </div>
-      <div className="relative h-full">{children}</div>
+      <Tilt3D
+        intensity={5}
+        glare
+        className="group relative h-full overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-white/[0.015] p-6 backdrop-blur-xl transition hover:border-white/20"
+      >
+        <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-700 group-hover:opacity-100">
+          <div className="absolute -top-1/2 left-1/2 h-[140%] w-[140%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(139,92,246,0.25),transparent)]" />
+        </div>
+        <div className="relative h-full">{children}</div>
+      </Tilt3D>
     </motion.div>
   );
 }
@@ -56,7 +64,7 @@ export default function Ecosystem() {
                     ERP Core
                   </div>
                   <h3 className="max-w-md text-2xl font-semibold tracking-tight sm:text-3xl">
-                    SAP-Power. iOS-Ruhe.
+                    Tiefe trifft Ruhe.
                   </h3>
                   <p className="mt-2 max-w-md text-[15px] text-white/60">
                     Die komplette Tiefe eines Enterprise-ERP — in einer
@@ -112,7 +120,7 @@ export default function Ecosystem() {
                   Design
                 </div>
                 <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
-                  Intuitiv, wie man es von einem iPhone erwartet.
+                  Intuitiv vom ersten Klick.
                 </h3>
                 <p className="mt-2 text-[14px] text-white/60">
                   Jede Interaktion in unter 40 ms. Jede Geste ergibt Sinn.

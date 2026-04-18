@@ -61,13 +61,13 @@ export default function Nav() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#cta"
+            href="#contact"
             className="hidden rounded-full px-3.5 py-2 text-sm text-white/70 transition hover:text-white sm:block"
           >
             Login
           </a>
           <a
-            href="#cta"
+            href="#contact"
             className="group relative inline-flex items-center gap-1 overflow-hidden rounded-full bg-white px-4 py-2 text-sm font-medium text-ink-950 transition hover:bg-white/90"
           >
             Demo anfragen

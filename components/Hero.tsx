@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useRef } from "react";
 import AppMockup from "./AppMockup";
 
 const fadeUp = {
@@ -13,8 +14,28 @@ const fadeUp = {
 };
 
 export default function Hero() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 80,
+    damping: 22,
+    mass: 0.6,
+  });
+  const rotateX = useTransform(smooth, [0, 1], [22, -2]);
+  const rotateZ = useTransform(smooth, [0, 1], [0, -1.5]);
+  const scale = useTransform(smooth, [0, 1], [0.94, 1.04]);
+  const y = useTransform(smooth, [0, 1], [60, -120]);
+  const opacity = useTransform(smooth, [0, 0.85], [1, 0.55]);
+
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-32">
+    <section
+      ref={ref}
+      className="relative flex min-h-[100svh] items-center overflow-hidden pt-32"
+    >
       {/* Aurora stack */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/2 h-[90vh] w-[120vw] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(139,92,246,0.35)_0%,rgba(99,102,241,0.12)_40%,transparent_70%)] blur-3xl" />
@@ -55,9 +76,9 @@ export default function Hero() {
             custom={2}
             className="mt-7 max-w-2xl text-balance text-lg text-white/60 sm:text-xl"
           >
-            Ein Betriebssystem. Eine Office Suite. Ein ERP. PflugGroup vereint
-            Ihr gesamtes Unternehmen in einem Ökosystem — so mächtig wie SAP, so
-            fließend wie macOS.
+            Ein Betriebssystem. Eine integrierte Suite. Ein ERP. PflugGroup
+            vereint jedes Werkzeug, jeden Prozess und jede Entscheidung in einem
+            einzigen, fließenden Ökosystem.
           </motion.p>
 
           <motion.div
@@ -66,7 +87,7 @@ export default function Hero() {
             className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
           >
             <a
-              href="#cta"
+              href="#contact"
               className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-6 py-3.5 text-[15px] font-semibold text-ink-950 shadow-glow transition hover:shadow-[0_0_80px_-10px_rgba(139,92,246,0.9)]"
             >
               <span className="absolute inset-0 -z-10 bg-gradient-to-r from-aurora-violet via-aurora-indigo to-aurora-cyan opacity-0 transition group-hover:opacity-100" />
@@ -107,17 +128,31 @@ export default function Hero() {
           </motion.p>
         </motion.div>
 
-        {/* Floating Mockup */}
+        {/* Floating 3D Mockup */}
         <motion.div
           initial={{ opacity: 0, y: 80, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.6, duration: 1.3, ease: [0.16, 1, 0.3, 1] }}
+          style={{ perspective: 1600 }}
           className="relative mx-auto mt-20 max-w-6xl"
         >
           <div className="absolute inset-x-10 -bottom-10 -top-10 -z-10 rounded-[36px] bg-gradient-to-b from-aurora-violet/30 via-aurora-indigo/20 to-transparent blur-3xl" />
-          <div className="animate-float">
-            <AppMockup />
-          </div>
+          <motion.div
+            style={{
+              rotateX,
+              rotateZ,
+              scale,
+              y,
+              opacity,
+              transformStyle: "preserve-3d",
+              transformOrigin: "center top",
+            }}
+            className="will-change-transform"
+          >
+            <div className="animate-float">
+              <AppMockup />
+            </div>
+          </motion.div>
           <div className="absolute -bottom-10 left-1/2 h-16 w-[80%] -translate-x-1/2 rounded-[100%] bg-aurora-violet/30 blur-3xl" />
         </motion.div>
       </div>

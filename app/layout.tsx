@@ -4,12 +4,12 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "PflugGroup — Die Enterprise-Revolution. Alles in einem.",
   description:
-    "PflugGroup vereint ERP, Betriebssystem und native Office Suite in einem einzigen, fließenden Ökosystem. So schön wie iOS. So mächtig wie SAP.",
+    "PflugGroup vereint ERP, Betriebssystem und integrierte Suite in einem einzigen, fließenden Ökosystem. Das vollständige Werkzeug für moderne Unternehmen.",
   metadataBase: new URL("https://pfluggroup.com"),
   openGraph: {
     title: "PflugGroup — Die Enterprise-Revolution",
     description:
-      "Ein Ökosystem. Ein Betriebssystem. Eine Office Suite. Ein ERP.",
+      "Ein Ökosystem. Ein Betriebssystem. Eine Suite. Ein ERP.",
     type: "website",
   },
 };

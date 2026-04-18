@@ -32,7 +32,7 @@ export default function FinalCTA() {
 
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href="#"
+                href="#contact"
                 className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-7 py-4 text-[15px] font-semibold text-ink-950 shadow-glow transition hover:shadow-[0_0_100px_-10px_rgba(139,92,246,1)]"
               >
                 <span className="absolute inset-0 -z-10 bg-gradient-to-r from-aurora-violet via-aurora-indigo to-aurora-cyan opacity-0 transition group-hover:opacity-100" />
@@ -56,10 +56,10 @@ export default function FinalCTA() {
                 </svg>
               </a>
               <a
-                href="#"
+                href="#contact"
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-7 py-4 text-[15px] font-medium text-white/85 backdrop-blur transition hover:bg-white/[0.1]"
               >
-                Mit dem Vertrieb sprechen
+                Mit dem Team sprechen
               </a>
             </div>
 

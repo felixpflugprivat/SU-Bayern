@@ -4,6 +4,7 @@ import Ecosystem from "@/components/Ecosystem";
 import OSOffice from "@/components/OSOffice";
 import IndustryModules from "@/components/IndustryModules";
 import Stats from "@/components/Stats";
+import ContactForm from "@/components/ContactForm";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
@@ -24,6 +25,7 @@ export default function Home() {
       <Ecosystem />
       <OSOffice />
       <IndustryModules />
+      <ContactForm />
       <FinalCTA />
       <Footer />
     </main>
