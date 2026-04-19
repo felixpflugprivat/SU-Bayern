@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
+import EditableText from "./editable/EditableText";
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -32,7 +33,7 @@ export default function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-cyan opacity-75" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-cyan" />
           </span>
-          Landeskongress 2026 · Anmeldung läuft
+          <EditableText contentKey="hero.badge" fallback="Landeskongress 2026 · Anmeldung läuft" />
         </motion.div>
 
         <motion.h1
@@ -41,19 +42,30 @@ export default function Hero() {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           className="text-5xl sm:text-7xl md:text-[88px] font-semibold tracking-[-0.04em] leading-[0.95]"
         >
-          <span className="text-gradient">Junge Politik.</span>
+          <EditableText
+            contentKey="hero.line1"
+            fallback="Junge Politik."
+            className="text-gradient"
+          />
           <br />
-          <span className="text-gradient-blue">Bayerische Stärke.</span>
+          <EditableText
+            contentKey="hero.line2"
+            fallback="Bayerische Stärke."
+            className="text-gradient-blue"
+          />
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-7 text-lg md:text-xl text-ink-300 max-w-2xl mx-auto leading-relaxed"
+          className="mt-7 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
         >
-          Wir sind die Schüler Union Bayern – die größte überparteiliche Schüler­organisation
-          des Freistaats. Gestalte mit, was morgen entschieden wird.
+          <EditableText
+            contentKey="hero.sub"
+            fallback="Wir sind die Schüler Union Bayern – die größte überparteiliche Schülerorganisation des Freistaats."
+            className="text-ink-300"
+          />
         </motion.p>
 
         <motion.div
@@ -63,11 +75,11 @@ export default function Hero() {
           className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
           <Link href="/join" className="btn-bavaria text-sm group">
-            Mitglied werden
+            <EditableText contentKey="hero.cta1" fallback="Mitglied werden" />
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Link href="#mission" className="btn-ghost text-sm">
-            Mehr erfahren
+            <EditableText contentKey="hero.cta2" fallback="Mehr erfahren" />
           </Link>
         </motion.div>
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "@/lib/providers";
 import Navigation from "@/components/Navigation";
+import EditModeBar from "@/components/editable/EditModeBar";
 
 export const metadata: Metadata = {
   title: "Schüler Union Bayern — Die Stimme junger Politik",
@@ -24,6 +25,7 @@ export default function RootLayout({
         <Providers>
           <Navigation />
           <main className="relative">{children}</main>
+          <EditModeBar />
         </Providers>
       </body>
     </html>

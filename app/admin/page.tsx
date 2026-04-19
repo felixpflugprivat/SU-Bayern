@@ -20,11 +20,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
+import { useContent } from "@/lib/content";
 import DashboardPanel from "@/components/admin/DashboardPanel";
 import WidgetConfigurator from "@/components/admin/WidgetConfigurator";
 import FormBuilder from "@/components/admin/FormBuilder";
 import SiteBuilder from "@/components/admin/SiteBuilder";
 import FileManager from "@/components/admin/FileManager";
+import StyleEditor from "@/components/admin/StyleEditor";
+import { Paintbrush, Pencil, Eye } from "lucide-react";
 
 type TabId =
   | "dashboard"
@@ -32,10 +35,12 @@ type TabId =
   | "site"
   | "files"
   | "forms"
-  | "members";
+  | "members"
+  | "styles";
 
 const TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: "dashboard", label: "Dashboard", icon: Activity },
+  { id: "styles", label: "Texte & Farben", icon: Paintbrush },
   { id: "widgets", label: "Mitglieder-Widgets", icon: Layers },
   { id: "site", label: "Website Builder", icon: Home },
   { id: "files", label: "Dateien", icon: FileText },
@@ -45,6 +50,7 @@ const TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: 
 
 export default function AdminPage() {
   const { user, loading, logout, setLoginModalOpen } = useAuth();
+  const { editMode, setEditMode } = useContent();
   const router = useRouter();
   const [active, setActive] = useState<TabId>("dashboard");
 
@@ -133,6 +139,25 @@ export default function AdminPage() {
                 })}
               </nav>
               <div className="mt-6 pt-4 border-t border-white/[0.06] px-2 space-y-2">
+                {/* Edit Mode Toggle */}
+                <button
+                  onClick={() => setEditMode(!editMode)}
+                  className={`w-full flex items-center gap-2 text-xs px-2 py-1.5 rounded-xl transition-all ${
+                    editMode
+                      ? "bg-accent-cyan/20 text-accent-cyan"
+                      : "text-ink-400 hover:text-white hover:bg-white/[0.04]"
+                  }`}
+                >
+                  {editMode ? <Eye className="w-3.5 h-3.5" /> : <Pencil className="w-3.5 h-3.5" />}
+                  {editMode ? "Edit-Modus deaktivieren" : "Seite direkt bearbeiten"}
+                </button>
+                <Link
+                  href="/"
+                  className="flex items-center gap-2 text-xs text-ink-400 hover:text-white"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Startseite ansehen
+                </Link>
                 <Link
                   href="/members"
                   className="flex items-center gap-2 text-xs text-ink-400 hover:text-white"
@@ -184,6 +209,7 @@ export default function AdminPage() {
                 {active === "site" && <SiteBuilder />}
                 {active === "files" && <FileManager />}
                 {active === "forms" && <FormBuilder />}
+                {active === "styles" && <StyleEditor />}
                 {active === "members" && <MembersPanel />}
               </motion.div>
             </section>

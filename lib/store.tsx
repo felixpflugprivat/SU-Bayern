@@ -57,10 +57,12 @@ export interface SiteSection {
   visible: boolean;
 }
 
+export type FormFieldType = "text" | "email" | "tel" | "number" | "textarea" | "select" | "checkbox" | "date";
+
 export interface BuiltForm {
   id: string;
   title: string;
-  fields: { id: string; label: string; type: "text" | "email" | "textarea" | "select"; options?: string[] }[];
+  fields: { id: string; label: string; type: FormFieldType; options?: string[] }[];
 }
 
 interface StoreState {

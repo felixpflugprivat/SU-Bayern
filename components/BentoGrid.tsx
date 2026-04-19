@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Reveal from "./Reveal";
+import EditableText from "./editable/EditableText";
 import { BEZIRKE } from "@/lib/data";
 
 export default function BentoGrid() {
@@ -23,21 +24,21 @@ export default function BentoGrid() {
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <div className="max-w-3xl mb-16">
-            <p className="text-sm uppercase tracking-[0.2em] text-accent-cyan mb-4">
-              Unsere Mission
+            <p className="text-sm uppercase tracking-[0.2em] mb-4">
+              <EditableText contentKey="mission.label" fallback="Unsere Mission" style={{ color: "#06b6d4" }} />
             </p>
             <h2 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05]">
-              <span className="text-gradient">Eine Generation,</span>{" "}
-              <span className="text-gradient-sunrise">die nicht zuschaut.</span>
+              <EditableText contentKey="mission.h2a" fallback="Eine Generation," className="text-gradient" />{" "}
+              <EditableText contentKey="mission.h2b" fallback="die nicht zuschaut." className="text-gradient-sunrise" />
             </h2>
-            <p className="mt-6 text-lg text-ink-300 max-w-xl">
-              Sieben Bezirksverbände. Tausende Mitglieder. Eine Idee: Bayern stark machen –
-              aus der Perspektive derer, die seine Zukunft erleben werden.
+            <p className="mt-6 text-lg max-w-xl">
+              <EditableText contentKey="mission.sub" fallback="Sieben Bezirksverbände. Tausende Mitglieder." className="text-ink-300" />
             </p>
           </div>
         </Reveal>
 
         <div className="grid grid-cols-12 gap-4 md:gap-5">
+          {/* Bildung hero card */}
           <Reveal className="col-span-12 md:col-span-8" delay={0.05}>
             <div className="bento p-8 md:p-10 h-full">
               <div className="flex items-start justify-between gap-6">
@@ -47,16 +48,12 @@ export default function BentoGrid() {
                     Bildung
                   </div>
                   <h3 className="text-3xl md:text-4xl font-semibold tracking-tight">
-                    Schule, die Zukunft kann.
+                    <EditableText contentKey="bento.bildung.h3" fallback="Schule, die Zukunft kann." />
                   </h3>
-                  <p className="mt-4 text-ink-300 leading-relaxed">
-                    Unser 12-Punkte-Plan für die Bildungspolitik: Digitalisierung mit
-                    Substanz, ehrliches Bewerten, mehr Praxis, weniger Bürokratie.
+                  <p className="mt-4 leading-relaxed">
+                    <EditableText contentKey="bento.bildung.p" fallback="Unser 12-Punkte-Plan für die Bildungspolitik." className="text-ink-300" />
                   </p>
-                  <Link
-                    href="/#themen"
-                    className="inline-flex items-center gap-1 mt-6 text-sm text-white/80 hover:text-white"
-                  >
+                  <Link href="/#themen" className="inline-flex items-center gap-1 mt-6 text-sm text-white/80 hover:text-white">
                     Plan ansehen <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -70,13 +67,17 @@ export default function BentoGrid() {
             </div>
           </Reveal>
 
+          {/* Stats card */}
           <Reveal className="col-span-12 md:col-span-4" delay={0.1}>
             <div className="bento p-8 h-full bg-gradient-to-br from-bavaria-blue/20 to-transparent">
               <Users className="w-6 h-6 text-bavaria-sky mb-6" />
               <p className="text-5xl font-semibold tracking-tight">
-                12.400<span className="text-accent-cyan">+</span>
+                <EditableText contentKey="bento.members.value" fallback="12.400" />
+                <span className="text-accent-cyan">+</span>
               </p>
-              <p className="text-ink-300 mt-2">aktive Mitglieder in Bayern</p>
+              <p className="mt-2">
+                <EditableText contentKey="bento.members.label" fallback="aktive Mitglieder in Bayern" className="text-ink-300" />
+              </p>
               <div className="mt-8 grid grid-cols-3 gap-2">
                 {[44, 60, 30, 80, 55, 70, 95].slice(0, 7).map((v, i) => (
                   <motion.div
@@ -93,43 +94,48 @@ export default function BentoGrid() {
             </div>
           </Reveal>
 
+          {/* Voice */}
           <Reveal className="col-span-12 md:col-span-4" delay={0.15}>
             <div className="bento p-8 h-full">
               <Megaphone className="w-6 h-6 text-accent-amber mb-6" />
               <h3 className="text-2xl font-semibold tracking-tight">
-                Stimme, die gehört wird.
+                <EditableText contentKey="bento.voice.h3" fallback="Stimme, die gehört wird." />
               </h3>
-              <p className="mt-3 text-ink-300 text-sm leading-relaxed">
-                Direkter Draht in die CSU-Fraktion, regelmäßige Treffen mit Ministern und
-                Abgeordneten – wir bringen euch dorthin, wo Politik gemacht wird.
+              <p className="mt-3 text-sm leading-relaxed">
+                <EditableText contentKey="bento.voice.p" fallback="Direkter Draht in die CSU-Fraktion." className="text-ink-300" />
               </p>
             </div>
           </Reveal>
 
+          {/* Digital */}
           <Reveal className="col-span-12 md:col-span-4" delay={0.2}>
             <div className="bento p-8 h-full bg-gradient-to-br from-accent-violet/15 to-transparent">
               <Cpu className="w-6 h-6 text-accent-violet mb-6" />
-              <h3 className="text-2xl font-semibold tracking-tight">Digital first.</h3>
-              <p className="mt-3 text-ink-300 text-sm leading-relaxed">
-                Eigene Plattform, eigene Tools, eigene Daten. Wir leben, was wir fordern.
+              <h3 className="text-2xl font-semibold tracking-tight">
+                <EditableText contentKey="bento.digital.h3" fallback="Digital first." />
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed">
+                <EditableText contentKey="bento.digital.p" fallback="Eigene Plattform, eigene Tools, eigene Daten." className="text-ink-300" />
               </p>
             </div>
           </Reveal>
 
+          {/* Quote */}
           <Reveal className="col-span-12 md:col-span-4" delay={0.25}>
             <div className="bento p-8 h-full">
               <div className="flex items-center gap-2 text-xs text-ink-300 mb-3">
                 <Newspaper className="w-3.5 h-3.5" /> Aktuell
               </div>
               <p className="text-lg font-medium leading-snug">
-                „Wir wollen Schule, die nicht verwaltet, sondern befähigt."
+                <EditableText contentKey="bento.quote" fallback='\u201EWir wollen Schule, die nicht verwaltet, sondern bef\u00E4higt.\u201C' />
               </p>
-              <p className="text-ink-400 text-xs mt-4">
-                — Landesvorsitzender, Pressekonferenz April 2026
+              <p className="text-xs mt-4">
+                <EditableText contentKey="bento.quote.author" fallback="— Landesvorsitzender, Pressekonferenz April 2026" className="text-ink-400" />
               </p>
             </div>
           </Reveal>
 
+          {/* Bezirke */}
           <Reveal id="bezirke" className="col-span-12 md:col-span-8" delay={0.3}>
             <div className="bento p-8 md:p-10 h-full">
               <div className="flex items-start justify-between gap-4 mb-8">
@@ -138,7 +144,7 @@ export default function BentoGrid() {
                     <MapIcon className="w-3.5 h-3.5" /> Bezirksverbände
                   </div>
                   <h3 className="text-3xl font-semibold tracking-tight">
-                    Sieben Bezirke. Eine Bewegung.
+                    <EditableText contentKey="bento.bezirke.h3" fallback="Sieben Bezirke. Eine Bewegung." />
                   </h3>
                 </div>
                 <Link href="/join" className="btn-ghost text-xs">
@@ -157,10 +163,7 @@ export default function BentoGrid() {
                   >
                     <div
                       className="w-8 h-8 rounded-lg mb-3"
-                      style={{
-                        background: `linear-gradient(135deg, ${b.color}, ${b.color}88)`,
-                        boxShadow: `0 8px 24px -8px ${b.color}80`,
-                      }}
+                      style={{ background: `linear-gradient(135deg, ${b.color}, ${b.color}88)`, boxShadow: `0 8px 24px -8px ${b.color}80` }}
                     />
                     <p className="text-sm font-medium">{b.name}</p>
                     <p className="text-xs text-ink-400 mt-0.5">{b.capital}</p>
@@ -189,11 +192,11 @@ export function ThemenSection() {
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <div className="mb-16 text-center">
-            <p className="text-sm uppercase tracking-[0.2em] text-accent-amber mb-4">
-              Themen
+            <p className="text-sm uppercase tracking-[0.2em] mb-4">
+              <EditableText contentKey="themen.label" fallback="Themen" style={{ color: "#f59e0b" }} />
             </p>
             <h2 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05]">
-              <span className="text-gradient">Wofür wir stehen.</span>
+              <EditableText contentKey="themen.h2" fallback="Wofür wir stehen." className="text-gradient" />
             </h2>
           </div>
         </Reveal>
@@ -201,9 +204,7 @@ export function ThemenSection() {
           {themes.map((t, i) => (
             <Reveal key={t.label} delay={i * 0.06}>
               <div className="bento aspect-square p-5 flex flex-col justify-between group">
-                <div
-                  className={`inline-flex w-10 h-10 rounded-xl items-center justify-center bg-gradient-to-br ${t.color} shadow-lg`}
-                >
+                <div className={`inline-flex w-10 h-10 rounded-xl items-center justify-center bg-gradient-to-br ${t.color} shadow-lg`}>
                   <t.icon className="w-5 h-5 text-white" />
                 </div>
                 <p className="text-base font-medium">{t.label}</p>
@@ -223,25 +224,25 @@ export function CTASection() {
         <Reveal>
           <div className="bento p-12 md:p-20 text-center bg-gradient-to-br from-bavaria-blue/15 via-accent-violet/10 to-transparent">
             <h2 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05]">
-              <span className="text-gradient">Bereit, etwas zu bewegen?</span>
+              <EditableText contentKey="cta.h2" fallback="Bereit, etwas zu bewegen?" className="text-gradient" />
             </h2>
-            <p className="mt-6 text-lg text-ink-300 max-w-xl mx-auto">
-              In unter zwei Minuten Mitglied werden – im neuen, schlanken Anmelde-Flow.
+            <p className="mt-6 text-lg max-w-xl mx-auto">
+              <EditableText contentKey="cta.sub" fallback="In unter zwei Minuten Mitglied werden." className="text-ink-300" />
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/join" className="btn-bavaria">
-                Mitgliedschaft konfigurieren
+                <EditableText contentKey="cta.btn1" fallback="Mitgliedschaft konfigurieren" />
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link href="#mission" className="btn-ghost">
-                Mehr lesen
+                <EditableText contentKey="cta.btn2" fallback="Mehr lesen" />
               </Link>
             </div>
           </div>
         </Reveal>
       </div>
-      <footer className="mt-20 text-center text-xs text-ink-400">
-        © 2026 Schüler Union Bayern · Landesgeschäftsstelle München
+      <footer className="mt-20 text-center text-xs">
+        <EditableText contentKey="footer.text" fallback="© 2026 Schüler Union Bayern · Landesgeschäftsstelle München" className="text-ink-400" />
       </footer>
     </section>
   );

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
 import WidgetRenderer from "@/components/widgets/WidgetRenderer";
+import EditableText from "@/components/editable/EditableText";
 
 export default function MembersPage() {
   const { user, loading, setLoginModalOpen } = useAuth();
@@ -27,10 +28,10 @@ export default function MembersPage() {
               Mitgliederbereich
             </p>
             <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">
-              <span className="text-gradient">Dein persönlicher Hub.</span>
+              <EditableText contentKey="members.h1" fallback="Dein persönlicher Hub." className="text-gradient" />
             </h1>
-            <p className="text-ink-400 mt-2 text-sm max-w-lg">
-              Vorkonfiguriert von der Landesgeschäftsstelle, optimiert für dich.
+            <p className="mt-2 text-sm max-w-lg">
+              <EditableText contentKey="members.sub" fallback="Vorkonfiguriert von der Landesgeschäftsstelle, optimiert für dich." className="text-ink-400" />
             </p>
           </div>
           {user.role === "admin" && (
@@ -66,20 +67,13 @@ function GateScreen({ onLogin }: { onLogin: () => void }) {
         <div className="inline-flex w-12 h-12 rounded-2xl items-center justify-center bg-gradient-to-br from-bavaria-blue to-accent-violet mb-5">
           <Lock className="w-5 h-5 text-white" />
         </div>
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Mitglieder­bereich
-        </h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Mitgliederbereich</h2>
         <p className="text-ink-400 text-sm mt-2">
-          Bitte melde dich an oder werde Mitglied, um den exklusiven Bereich zu
-          sehen.
+          Bitte melde dich an oder werde Mitglied, um den exklusiven Bereich zu sehen.
         </p>
         <div className="mt-7 flex flex-col gap-2">
-          <button onClick={onLogin} className="btn-primary text-sm">
-            Anmelden
-          </button>
-          <Link href="/join" className="btn-ghost text-sm">
-            Jetzt Mitglied werden
-          </Link>
+          <button onClick={onLogin} className="btn-primary text-sm">Anmelden</button>
+          <Link href="/join" className="btn-ghost text-sm">Jetzt Mitglied werden</Link>
         </div>
       </div>
     </div>
