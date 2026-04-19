@@ -77,11 +77,34 @@ Login-Modal öffnet sich beim Klick auf „Anmelden" in der Navigation
 
 ## 5 · Lokale Entwicklung
 
+> **Wichtig:** Erst das Repo klonen und in den Projekt-Ordner wechseln,
+> bevor `npm install` läuft. Sonst sucht npm im Home-Verzeichnis.
+
 ```bash
+git clone https://github.com/felixpflugprivat/su-bayern.git
+cd su-bayern
+git checkout claude/su-bayern-website-design-QfGjS
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # Production-Build
+npm run build      # Production-Build (statischer Export → ./out)
 ```
+
+## 5b · Online-Deployment (GitHub Pages)
+
+Das Repo enthält einen Workflow unter `.github/workflows/deploy.yml`,
+der auf jeden Push nach `main` oder den Feature-Branch automatisch nach
+GitHub Pages deployed.
+
+**Einmalige Aktivierung im GitHub-Repo:**
+
+1. **Settings → Pages → Build and deployment → Source:** auf
+   `GitHub Actions` stellen.
+2. Push (oder „Re-run workflow" im Actions-Tab) auslösen.
+3. Live unter **`https://felixpflugprivat.github.io/su-bayern/`**.
+
+Der Build setzt automatisch `basePath = /su-bayern`, wenn die
+Environment-Variable `GITHUB_PAGES=true` gesetzt ist (passiert im
+Workflow). Lokal bleibt die App auf `/` erreichbar.
 
 ---
 
